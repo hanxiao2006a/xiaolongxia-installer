@@ -1,0 +1,52 @@
+name: build-installer
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  OPENCLAW_VERSION: "2026.12.16"
+  NODE_VERSION: "24.24.0"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download portable Node.js (official LTS zip)
+        shell: pwsh
+        run: |
+          $url = "https://nodejs.org/dist/v$env:NODE_VERSION/node-v$env:NODE_VERSION-win-x64.zip"
+          Invoke-WebRequest $url -OutFile node.zip
+          Expand-Archive node.zip -DestinationPath node-extract
+          New-Item -ItemType Directory -Force payload | Out-Null
+          Move-Item "node-extract\node-v$env:NODE_VERSION-win-x64" payload\node
+          payload\node\node.exe --version
+
+      - name: Install OpenClaw (official npm global-style layout)
+        shell: pwsh
+        run: |
+          $env:PATH = "$PWD\payload\node;$env:PATH"
+          npm install -g --prefix "$PWD\payload\openclaw-home" "openclaw@$env:OPENCLAW_VERSION" --allow-scripts=openclaw
+          payload\openclaw-home\openclaw.cmd --version
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: choco install innosetup -y --no-progress
+
+      - name: Build Setup.exe
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          & $iscc installer\xiaolongxia.iss
+          Get-Item dist\*.exe | Select-Object Name, Length
+
+      - name: Publish Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2026.12.16
+          name: 小龙虾一键安装版 v2026.12.16
+          fail_on_unmatched_files: true
+          files: |
+            dist/Xiaolongxia-Setup-v2026.12.16.exe
