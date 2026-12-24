@@ -41,7 +41,7 @@ jobs:
         shell: pwsh
         run: |
           $langDir = "C:\Program Files (x86)\Inno Setup 6\Languages"
-          try { Invoke-WebRequest -Uri "https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/Unofficial/ChineseSimplified.isl" -OutFile "$langDir\ChineseSimplified.isl" -ErrorAction Stop } catch { Write-Host "isl download failed, fallback English"; Copy-Item "$langDir\Default.isl" "$langDir\ChineseSimplified.isl" -Force }
+          try { Invoke-WebRequest -Uri "https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/Unofficial/ChineseSimplified.isl" -OutFile "$langDir\ChineseSimplified.isl" -ErrorAction Stop } catch { Write-Host "isl download failed, fallback English"; $src = @("$langDir\Default.isl","C:\Program Files (x86)\Inno Setup 6\Default.isl") | Where-Object { Test-Path $_ } | Select-Object -First 1; if ($src) { Copy-Item $src "$langDir\ChineseSimplified.isl" -Force } }
       - name: Build Setup.exe
         shell: pwsh
         run: |
