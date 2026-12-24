@@ -28,7 +28,7 @@ UninstallDisplayName=小龙虾一键安装版 v{#MyInstallerVersion} (OpenClaw {
 InfoAfterFile=..\scripts\安装完成说明.txt
 
 [Languages]
-Name: "chinesesimp"; MessagesFile: "compiler:Languages\ChineseSimplified.isl"
+Name: "chinesesimp"; MessagesFile: "compiler:Default.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "创建桌面快捷方式（小龙虾图形界面 / 启动小龙虾 / 打开控制台）"; GroupDescription: "附加任务："; Flags: checkedonce
