@@ -41,7 +41,7 @@ jobs:
         shell: pwsh
         run: |
           $langDir = "C:\Program Files (x86)\Inno Setup 6\Languages"
-          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/ChineseSimplified.isl" -OutFile "$langDir\ChineseSimplified.isl"
+          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/Unofficial/ChineseSimplified.isl" -OutFile "$langDir\ChineseSimplified.isl"
       - name: Build Setup.exe
         shell: pwsh
         run: |
@@ -52,8 +52,13 @@ jobs:
       - name: Publish Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2026.12.16
-          name: 小龙虾一键安装版 v2026.12.16
+          tag_name: v2026.12.16.1
+          name: 小龙虾一键安装版 v2026.12.16.1
           fail_on_unmatched_files: true
+          body: |
+            更新内容说明 v2026.12.16.1：
+            - 新增桌面/开始菜单「小龙虾图形界面」快捷方式：双击自动启动网关并打开浏览器控制台 http://127.0.0.1:18789/
+            - 未完成首次配置时自动先运行配置向导；网关已运行时直接打开界面，不重复启动
+            - OpenClaw 版本同 v2026.12.16，覆盖安装配置数据保留
           files: |
-            dist/Xiaolongxia-Setup-v2026.12.16.exe
+            dist/Xiaolongxia-Setup-v2026.12.16.1.exe
